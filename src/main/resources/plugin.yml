@@ -1,0 +1,9 @@
+name: AvengersShulker
+version: 1.0.0
+main: com.example.avengers.AvengersPlugin
+api-version: '1.21'
+commands:
+  avengers:
+    description: Avengers Shulker & Hero Menu
+    usage: /avengers [give <player> <ironman|spiderman|doctorstrange|hulk|captainamerica|sentry> <amount>]
+    
