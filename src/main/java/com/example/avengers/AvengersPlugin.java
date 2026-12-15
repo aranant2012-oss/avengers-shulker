@@ -405,7 +405,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
                 } else {
                     if (isOnCooldown(p.getUniqueId(), "sentry_nova", 5500)) return;
                     p.getWorld().spawnParticle(Particle.END_ROD, p.getLocation(), 45, 0.6, 0.6, 0.6, 0.12);
-                    p.playSound(p.getLocation(), Sound.ENTITY_BEACON_ACTIVATE, 1f, 1.4f);
+                    p.playSound(p.getLocation(), Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.4f);
                     damageNearby(p, 6.5, 10.0);
                 }
             }
