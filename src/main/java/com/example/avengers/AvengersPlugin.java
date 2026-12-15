@@ -15,6 +15,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
@@ -175,7 +176,10 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
             player.getInventory().addItem(weapon);
         }
 
-        player.clearActivePotionEffects();
+        for (PotionEffect effect : player.getActivePotionEffects()) {
+            player.removePotionEffect(effect.getType());
+        }
+
         switch (hero) {
             case "ironman" -> player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, Integer.MAX_VALUE, 0, false, false));
             case "spiderman" -> {
@@ -203,7 +207,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
     private ItemStack coloredLeather(Material mat, Color color, String name) {
         ItemStack item = new ItemStack(mat);
         ItemMeta meta = item.getItemMeta();
-        if (meta instanceof org.bukkit.inventory.meta.LeatherArmorMeta lMeta) {
+        if (meta instanceof LeatherArmorMeta lMeta) {
             lMeta.setColor(color);
             lMeta.setDisplayName("§6" + formatHeroName(name));
             lMeta.setUnbreakable(true);
@@ -418,8 +422,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
 
     private void damageNearby(Player source, double radius, double damage) {
         for (Entity e : source.getWorld().getNearbyEntities(source.getLocation(), radius, radius, radius)) {
-            if (e instanceof LivingEntity target && !e.getUniqueId().equals(source.getUniqueId())) {
-                target.damage(damage, source);
+            if (e instanceof LivingEntity target && !e.getUniqueId().equals(source.getUniqueId())) {                target.damage(damage, source);
                 Vector push = target.getLocation().toVector().subtract(source.getLocation().toVector()).normalize().multiply(0.9).setY(0.4);
                 target.setVelocity(push);
             }
@@ -493,4 +496,4 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
         player.sendMessage("§eUse: /avengers ya /avengers give <player> <hero> <amount>");
         return true;
     }
-        }
+    }
