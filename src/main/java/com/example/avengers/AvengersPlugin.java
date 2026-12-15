@@ -44,6 +44,10 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
         getLogger().info("AvengersShulker enabled!");
     }
 
+    private String stripColor(String input) {
+        return input == null ? "" : input.replaceAll("§[0-9a-fk-orA-FK-OR]", "");
+    }
+
     private boolean isOnCooldown(UUID uuid, String skill, long cooldownMs) {
         String key = uuid + ":" + skill;
         long now = System.currentTimeMillis();
@@ -52,7 +56,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
             double left = (cooldownMs - (now - last)) / 1000.0;
             Player p = Bukkit.getPlayer(uuid);
             if (p != null) {
-                p.sendMessage(ChatColor.RED + "Cooldown: " + String.format("%.1f", left) + "s");
+                p.sendMessage("§cCooldown: " + String.format("%.1f", left) + "s");
             }
             return true;
         }
@@ -74,10 +78,10 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
         ItemStack box = new ItemStack(mat, Math.max(1, Math.min(64, amount)));
         ItemMeta meta = box.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(ChatColor.GOLD + "" + ChatColor.BOLD + formatHeroName(hero) + " Shulker");
+            meta.setDisplayName("§6§l" + formatHeroName(hero) + " Shulker");
             meta.setLore(Arrays.asList(
-                    ChatColor.YELLOW + "Right-Click / Tap: Unlock " + formatHeroName(hero),
-                    ChatColor.GRAY + "Then use /avengers to transform!"
+                    "§eRight-Click / Tap: Unlock " + formatHeroName(hero),
+                    "§7Then use /avengers to transform!"
             ));
             meta.getPersistentDataContainer().set(shulkerHeroKey, PersistentDataType.STRING, hero);
             box.setItemMeta(meta);
@@ -88,42 +92,42 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
     private List<String> getHeroControlsLore(String hero) {
         return switch (hero) {
             case "ironman" -> Arrays.asList(
-                    ChatColor.GOLD + "=== CONTROLS ===",
-                    ChatColor.YELLOW + "Right-Click: " + ChatColor.WHITE + "Repulsor Blast",
-                    ChatColor.AQUA + "Shift + Right-Click: " + ChatColor.WHITE + "Jetpack Boost",
-                    ChatColor.RED + "Left-Click Hit: " + ChatColor.WHITE + "+2 Bonus DMG"
+                    "§6=== CONTROLS ===",
+                    "§eRight-Click: §fRepulsor Blast",
+                    "§bShift + Right-Click: §fJetpack Boost",
+                    "§cLeft-Click Hit: §f+2 Bonus DMG"
             );
             case "spiderman" -> Arrays.asList(
-                    ChatColor.GOLD + "=== CONTROLS ===",
-                    ChatColor.YELLOW + "Right-Click: " + ChatColor.WHITE + "Web Zip Launch",
-                    ChatColor.AQUA + "Shift + Right-Click: " + ChatColor.WHITE + "Agility Leap",
-                    ChatColor.RED + "Left-Click Hit: " + ChatColor.WHITE + "+1.5 Bonus DMG"
+                    "§6=== CONTROLS ===",
+                    "§eRight-Click: §fWeb Zip Launch",
+                    "§bShift + Right-Click: §fAgility Leap",
+                    "§cLeft-Click Hit: §f+1.5 Bonus DMG"
             );
             case "doctorstrange" -> Arrays.asList(
-                    ChatColor.GOLD + "=== CONTROLS ===",
-                    ChatColor.YELLOW + "Right-Click: " + ChatColor.WHITE + "Mystic Blink",
-                    ChatColor.AQUA + "Shift + Right-Click: " + ChatColor.WHITE + "Arcane Shield",
-                    ChatColor.RED + "Left-Click Hit: " + ChatColor.WHITE + "+2 Bonus DMG"
+                    "§6=== CONTROLS ===",
+                    "§eRight-Click: §fMystic Blink",
+                    "§bShift + Right-Click: §fArcane Shield",
+                    "§cLeft-Click Hit: §f+2 Bonus DMG"
             );
             case "hulk" -> Arrays.asList(
-                    ChatColor.GOLD + "=== CONTROLS ===",
-                    ChatColor.YELLOW + "Right-Click: " + ChatColor.WHITE + "Gamma Slam",
-                    ChatColor.AQUA + "Shift + Right-Click: " + ChatColor.WHITE + "Super Jump",
-                    ChatColor.RED + "Left-Click Hit: " + ChatColor.WHITE + "+4 Bonus DMG"
+                    "§6=== CONTROLS ===",
+                    "§eRight-Click: §fGamma Slam",
+                    "§bShift + Right-Click: §fSuper Jump",
+                    "§cLeft-Click Hit: §f+4 Bonus DMG"
             );
             case "captainamerica" -> Arrays.asList(
-                    ChatColor.GOLD + "=== CONTROLS ===",
-                    ChatColor.YELLOW + "Right-Click: " + ChatColor.WHITE + "Shield Dash",
-                    ChatColor.AQUA + "Shift + Right-Click: " + ChatColor.WHITE + "Heroic Guard",
-                    ChatColor.RED + "Left-Click Hit: " + ChatColor.WHITE + "+2.5 Bonus DMG"
+                    "§6=== CONTROLS ===",
+                    "§eRight-Click: §fShield Dash",
+                    "§bShift + Right-Click: §fHeroic Guard",
+                    "§cLeft-Click Hit: §f+2.5 Bonus DMG"
             );
             case "sentry" -> Arrays.asList(
-                    ChatColor.GOLD + "=== CONTROLS ===",
-                    ChatColor.YELLOW + "Right-Click: " + ChatColor.WHITE + "Solar Nova",
-                    ChatColor.AQUA + "Shift + Right-Click: " + ChatColor.WHITE + "Solar Rush",
-                    ChatColor.RED + "Left-Click Hit: " + ChatColor.WHITE + "+5 Bonus DMG"
+                    "§6=== CONTROLS ===",
+                    "§eRight-Click: §fSolar Nova",
+                    "§bShift + Right-Click: §fSolar Rush",
+                    "§cLeft-Click Hit: §f+5 Bonus DMG"
             );
-            default -> Collections.singletonList(ChatColor.GRAY + "Right-Click to use ability.");
+            default -> Collections.singletonList("§7Right-Click to use ability.");
         };
     }
 
@@ -141,7 +145,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
         ItemStack item = new ItemStack(mat);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(ChatColor.AQUA + "" + ChatColor.BOLD + formatHeroName(hero) + " Relic");
+            meta.setDisplayName("§b§l" + formatHeroName(hero) + " Relic");
             meta.setLore(getHeroControlsLore(hero));
             meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
             meta.getPersistentDataContainer().set(weaponHeroKey, PersistentDataType.STRING, hero);
@@ -201,7 +205,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
         ItemMeta meta = item.getItemMeta();
         if (meta instanceof org.bukkit.inventory.meta.LeatherArmorMeta lMeta) {
             lMeta.setColor(color);
-            lMeta.setDisplayName(ChatColor.GOLD + formatHeroName(name));
+            lMeta.setDisplayName("§6" + formatHeroName(name));
             lMeta.setUnbreakable(true);
             item.setItemMeta(lMeta);
         }
@@ -221,7 +225,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
     }
 
     private void openGui(Player player) {
-        Inventory inv = Bukkit.createInventory(null, 27, ChatColor.DARK_RED + "Avengers Selector");
+        Inventory inv = Bukkit.createInventory(null, 27, "§4Avengers Selector");
         int[] slots = {10, 11, 12, 14, 15, 16};
         Material[] icons = {
                 Material.RED_CONCRETE, Material.COBWEB, Material.AMETHYST_SHARD,
@@ -235,11 +239,11 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
             ItemMeta meta = icon.getItemMeta();
             if (meta != null) {
                 boolean has = owned.contains(h);
-                meta.setDisplayName((has ? ChatColor.GREEN : ChatColor.RED) + formatHeroName(h));
+                meta.setDisplayName((has ? "§a" : "§c") + formatHeroName(h));
                 List<String> lore = new ArrayList<>();
-                lore.add(has ? ChatColor.YELLOW + "Click to transform!" : ChatColor.GRAY + "Unlock via Shulkerbox");
+                lore.add(has ? "§eClick to transform!" : "§7Unlock via Shulkerbox");
                 lore.addAll(getHeroControlsLore(h));
-                lore.add(ChatColor.DARK_GRAY + "id:" + h);
+                lore.add("§8id:" + h);
                 meta.setLore(lore);
                 icon.setItemMeta(meta);
             }
@@ -270,12 +274,12 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
         }
 
         player.playSound(player.getLocation(), Sound.BLOCK_CHEST_OPEN, 1f, 1.2f);
-        player.sendMessage(ChatColor.GREEN + "Unlocked " + ChatColor.GOLD + formatHeroName(hero) + ChatColor.GREEN + "! Use /avengers to transform.");
+        player.sendMessage("§aUnlocked §6" + formatHeroName(hero) + "§a! Use /avengers to transform.");
     }
 
     @EventHandler
     public void onGuiClick(InventoryClickEvent event) {
-        if (!event.getView().getTitle().equals(ChatColor.DARK_RED + "Avengers Selector")) return;
+        if (!event.getView().getTitle().equals("§4Avengers Selector")) return;
         event.setCancelled(true);
 
         if (!(event.getWhoClicked() instanceof Player player)) return;
@@ -284,7 +288,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
 
         String hero = null;
         for (String line : clicked.getItemMeta().getLore()) {
-            String clean = ChatColor.stripColor(line);
+            String clean = stripColor(line);
             if (clean.startsWith("id:")) {
                 hero = clean.substring(3).trim();
                 break;
@@ -294,7 +298,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
 
         Set<String> owned = unlocked.getOrDefault(player.getUniqueId(), Collections.emptySet());
         if (!owned.contains(hero)) {
-            player.sendMessage(ChatColor.RED + "Pehle " + formatHeroName(hero) + " Shulkerbox unlock karo!");
+            player.sendMessage("§cPehle " + formatHeroName(hero) + " Shulkerbox unlock karo!");
             player.closeInventory();
             return;
         }
@@ -303,7 +307,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
         equipHeroGear(player, hero);
         player.closeInventory();
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1f, 1f);
-        player.sendMessage(ChatColor.GOLD + "Transformed into " + formatHeroName(hero) + "!");
+        player.sendMessage("§6Transformed into " + formatHeroName(hero) + "!");
     }
 
     @EventHandler
@@ -319,7 +323,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
 
         Player p = event.getPlayer();
         if (!hero.equals(activeHero.get(p.getUniqueId()))) {
-            p.sendMessage(ChatColor.RED + "Pehle /avengers se " + formatHeroName(hero) + " select karo!");
+            p.sendMessage("§cPehle /avengers se " + formatHeroName(hero) + " select karo!");
             return;
         }
 
@@ -367,7 +371,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
                         p.getWorld().spawnParticle(Particle.PORTAL, p.getLocation(), 30, 0.4, 0.8, 0.4, 0.1);
                         p.playSound(p.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
                     } else {
-                        p.sendMessage(ChatColor.RED + "Wahan jagah blocked hai!");
+                        p.sendMessage("§cWahan jagah blocked hai!");
                     }
                 }
             }
@@ -465,28 +469,28 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
         if (args.length == 4 && args[0].equalsIgnoreCase("give")) {
             Player target = Bukkit.getPlayerExact(args[1]);
             if (target == null) {
-                player.sendMessage(ChatColor.RED + "Player not found!");
+                player.sendMessage("§cPlayer not found!");
                 return true;
             }
             String hero = args[2].toLowerCase();
             if (!HEROES.contains(hero)) {
-                player.sendMessage(ChatColor.RED + "Valid heroes: " + String.join(", ", HEROES));
+                player.sendMessage("§cValid heroes: " + String.join(", ", HEROES));
                 return true;
             }
             int amount;
             try {
                 amount = Integer.parseInt(args[3]);
             } catch (NumberFormatException ex) {
-                player.sendMessage(ChatColor.RED + "Amount must be a number!");
+                player.sendMessage("§cAmount must be a number!");
                 return true;
             }
 
             target.getInventory().addItem(createShulkerBox(hero, amount));
-            player.sendMessage(ChatColor.GREEN + "Gave " + amount + "x " + formatHeroName(hero) + " Shulker to " + target.getName());
+            player.sendMessage("§aGave " + amount + "x " + formatHeroName(hero) + " Shulker to " + target.getName());
             return true;
         }
 
-        player.sendMessage(ChatColor.YELLOW + "Use: /avengers ya /avengers give <player> <hero> <amount>");
+        player.sendMessage("§eUse: /avengers ya /avengers give <player> <hero> <amount>");
         return true;
     }
-             }
+        }
