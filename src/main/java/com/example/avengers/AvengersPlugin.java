@@ -239,7 +239,7 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
         for (int i = 0; i < HEROES.size(); i++) {
             String h = HEROES.get(i);
             ItemStack icon = new ItemStack(icons[i]);
-            ItemMeta meta = icon.getItemMeta();
+            org.bukkit.inventory.meta.ItemMeta meta = icon.getItemMeta();
             if (meta != null) {
                 boolean has = owned.contains(h);
                 meta.setDisplayName((has ? "§a" : "§c") + formatHeroName(h));
@@ -257,8 +257,8 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onShulkerInteract(PlayerInteractEvent event) {
-        Action act = event.getAction();
-        if (act != Action.RIGHT_CLICK_AIR && act != Action.RIGHT_CLICK_BLOCK) return;
+                org.bukkit.event.block.Action act = event.getAction();
+        if (act != org.bukkit.event.block.Action.RIGHT_CLICK_AIR && act != org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK) return;
 
         ItemStack item = event.getItem();
         if (item == null || !item.hasItemMeta()) return;
