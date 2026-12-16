@@ -231,11 +231,10 @@ public class AvengersPlugin extends JavaPlugin implements Listener {
     private void openGui(Player player) {
         Inventory inv = Bukkit.createInventory(null, 27, "§4Avengers Selector");
         int[] slots = {10, 11, 12, 14, 15, 16};
-        Material[] icons = {
-                Material.RED_CONCRETE, Material.COBWEB, Material.AMETHYST_SHARD,
-                Material.LIME_CONCRETE, Material.SHIELD, Material.NETHER_STAR
+                org.bukkit.Material[] icons = {
+                org.bukkit.Material.RED_CONCRETE, org.bukkit.Material.COBWEB, org.bukkit.Material.AMETHYST_SHARD,
+                org.bukkit.Material.LIME_CONCRETE, org.bukkit.Material.SHIELD, org.bukkit.Material.NETHER_STAR
         };
-
         Set<String> owned = unlocked.getOrDefault(player.getUniqueId(), Collections.emptySet());
         for (int i = 0; i < HEROES.size(); i++) {
             String h = HEROES.get(i);
